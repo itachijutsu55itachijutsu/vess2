@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vanessa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- ===== NEW: random image + button link ===== -->
+<script>
+  // 👉 PUT YOUR WEB LINK HERE
+  var BUTTON_LINK = "https://public-s3-learn.vercel.app";
+
+  // Your images in the repo
+  var IMAGES = ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg"];
+
+  var bag = [], last = "";
+  try {
+    bag  = JSON.parse(localStorage.getItem("heroBag")) || [];
+    last = localStorage.getItem("heroLast") || "";
+  } catch (e) {}
+  bag = bag.filter(function (i) { return IMAGES.indexOf(i) > -1; });
+  // When all 8 have been shown, start a new round (never repeat the last one back-to-back)
+  if (!bag.length) bag = IMAGES.filter(function (i) { return i !== last; });
+  var pick = bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+  try {
+    localStorage.setItem("heroBag", JSON.stringify(bag));
+    localStorage.setItem("heroLast", pick);
+  } catch (e) {}
+  document.documentElement.style.setProperty("--hero-image", 'url("' + pick + '")');
+</script>
+<!-- ===== END NEW ===== -->
+
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d0a0e;
+    --text: #ffffff;
+    --pill-border: rgba(255,255,255,.28);
+    --btn-a: #fb3c52;
+    --btn-b: #c4182f;
+    --glow: rgba(251,60,82,.45);
+    --wine: #4a0a16;
+    --hero-image: none;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+  .page {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 22px 110px;
+    background: var(--bg);
+  }
+  .hero {
+    position: absolute; inset: 0 0 auto 0; height: 82%;
+    background-image: var(--hero-image),
+      radial-gradient(circle at 22% 30%, rgba(255,205,130,.55) 0, rgba(255,205,130,0) 18%),
+      radial-gradient(ellipse at 70% 40%, #6b5a63 0, rgba(60,40,50,0) 60%),
+      linear-gradient(180deg, #3a2a22 0%, #2a1a1c 45%, #5a0f1d 100%);
+    background-size: cover; background-position: center top;
+  }
+  .shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(13,10,14,0) 35%, rgba(74,10,22,.75) 66%, var(--bg) 100%);
+  }
+  .pill {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    padding: 12px 34px; border: 1px solid var(--pill-border); border-radius: 999px;
+    background: rgba(10,8,10,.55); backdrop-filter: blur(6px);
+    font-size: 14px; font-weight: 600; letter-spacing: .28em; white-space: nowrap;
+  }
+  .content { position: relative; width: 100%; text-align: center; }
+  h1 {
+    font-family: "Dancing Script", "Brush Script MT", cursive;
+    font-weight: 600; font-size: 76px; line-height: 1; margin-bottom: 14px;
+  }
+  p { font-size: 22px; font-weight: 400; margin-bottom: 36px; }
+
+  /* Button wrapper + pulsing rings */
+  .cta-wrap { position: relative; width: calc(100% + 24px); margin: 0 -12px; }
+  .cta-wrap::before, .cta-wrap::after {
+    content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none;
+    border: 2px solid rgba(251,60,82,.6);
+    animation: ring 2.4s ease-out infinite;
+  }
+  .cta-wrap::after { animation-delay: 1.2s; }
+  @keyframes ring {
+    0% { transform: scale(1, 1); opacity: .85; }
+    100% { transform: scale(1.07, 1.45); opacity: 0; }
+  }
+
+  /* Button + shine sweep */
+  .cta {
+    position: relative; overflow: hidden;
+    display: block; width: 100%; padding: 16px 16px; border: 0; border-radius: 999px;
+    background: linear-gradient(90deg, var(--btn-a), var(--btn-b));
+    color: #fff; font: 700 22px "Inter", system-ui, sans-serif; cursor: pointer;
+    box-shadow: 0 14px 40px var(--glow);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cta::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-120%) skewX(-18deg);
+    animation: shine 2s ease-in-out infinite;
+  }
+  @keyframes shine {
+    0% { transform: translateX(-120%) skewX(-18deg); }
+    70%, 100% { transform: translateX(300%) skewX(-18deg); }
+  }
+  .cta:active { transform: scale(.98); box-shadow: 0 8px 22px var(--glow); }
+  @media (prefers-reduced-motion: reduce) {
+    .cta::after, .cta-wrap::before, .cta-wrap::after { animation: none; }
+    .cta-wrap::before, .cta-wrap::after { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="hero" role="img" aria-label="Hero image"></div>
+  <div class="shade"></div>
+  <div class="pill">LATE NIGHT</div>
+  <section class="content">
+    <h1>Vanessa</h1>
+    <p>i saved something just for you</p>
+    <div class="cta-wrap"><button class="cta" type="button" onclick="window.location.href = BUTTON_LINK">Come find me</button></div>
+  </section>
+</main>
+  <!-- auto redierction -->
+  <script>
+  setTimeout(function () {
+    window.location.replace(BUTTON_LINK);
+  }, 3000);
+</script>
+</body>
+</html>
